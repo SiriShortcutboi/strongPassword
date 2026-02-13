@@ -4,6 +4,7 @@ public class Program
 {
     static string userPassword;
 
+    static int strengthMeter = 0;
     static bool upperBool = false;
     static bool lowerBool = false;
     static bool digitBool = false;
@@ -14,11 +15,11 @@ public class Program
 		Console.Clear();
 		Console.WriteLine("Welcome to Snow Password Checker");
 		Console.WriteLine("This Application will check the strength of your" +
-         " password against the following criteria");
+         " password \nagainst the following criteria");
         Console.WriteLine("At least 1 UPPERCASE letter, " + 
                         "At least 1 lowercase letter " +
-                        "At least 1 digit"           +
-                        "At least 1 special character ");
+                        " At least 1 digit"           +
+                        " At least 1 special character ");
         Console.WriteLine("Please enter your password: ");
         userPassword = Console.ReadLine();
 
@@ -53,7 +54,7 @@ public class Program
         }//finished foreach loop
 
         //password strength verification prints
-        Console.WriteLine("Your password has been scanned! Drumroll please! (push enter again and again)");
+        Console.WriteLine("Your password has been scanned! Drumroll please! (push enter again and again)\n");
         Console.ReadKey();
         Console.ReadKey();
         Console.ReadKey();
@@ -92,6 +93,34 @@ public class Program
             Console.WriteLine("No special characters recognized");
         }
       
-        //final strength verdict
-	}
+        //logic for Final strength verdict, print statement further down
+
+        if (upperBool is true || lowerBool is true || digitBool is true ||
+        specSymbolBool is true) {
+           strengthMeter = 1;
+        }
+        if ((upperBool is true && lowerBool is true) || digitBool is true ||
+        specSymbolBool is true) {
+           strengthMeter = 3;
+        }
+        if (upperBool is true && lowerBool is true && digitBool is true &&
+        specSymbolBool is true) {
+           strengthMeter = 5;
+        }
+
+        //print statement based on which one wins
+        Console.WriteLine("Final Strength Verdict:");
+        if (strengthMeter is 1) {
+         Console.WriteLine("Password: Weak\n Yup that's a password alright");
+        }
+        if (strengthMeter is 3){
+         Console.WriteLine("Password: Medium\n You might be okay, probably");
+        }
+        if (strengthMeter is 5){
+         Console.WriteLine("Password: Strong \n" + 
+         "*clap* Now that right there is a good password!");
+        }
+
+    }
 }
+
