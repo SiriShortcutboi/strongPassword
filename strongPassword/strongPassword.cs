@@ -94,31 +94,47 @@ public class Program
         }
       
         //logic for Final strength verdict, print statement further down
-
-        if (upperBool is true || lowerBool is true || digitBool is true ||
-        specSymbolBool is true || punctuationBool is true) {
-           strengthMeter = 1;
+        strengthMeter = 0;
+        if (upperBool)
+        {
+            strengthMeter++;
         }
-        if ((upperBool is true && lowerBool is true && digitBool is true) ||
-        specSymbolBool is true || punctuationBool is true) {
-           strengthMeter = 3;
+        if (lowerBool)
+        {
+            strengthMeter++;
         }
-        if (upperBool is true && lowerBool is true && digitBool is true &&
-        specSymbolBool is true && punctuationBool is true) {
-           strengthMeter = 5;
+        if (digitBool)
+        {
+            strengthMeter++;
+        }
+        if (specSymbolBool || punctuationBool)
+        {
+            strengthMeter++;
+        }
+        if (specSymbolBool && punctuationBool)
+        {
+            strengthMeter = 5;
         }
 
         //print statement based on which one wins
         Console.WriteLine("Final Strength Verdict:");
-        if (strengthMeter is 1) {
-         Console.WriteLine("Password: Weak\n Yup that's a password alright");
+        if (strengthMeter <= 1)
+        {
+            Console.WriteLine("Password: Weak\n Yup that's a password alright");
         }
-        if (strengthMeter is 3){
-         Console.WriteLine("Password: Medium\n You might be okay, probably");
+        else if (strengthMeter <= 3)
+        {
+            Console.WriteLine("Password: Medium\n You might be okay, probably");
         }
-        if (strengthMeter is 5){
-         Console.WriteLine("Password: Strong \n" + 
-         "*clap* Now that right there is a good password!");
+        else if (strengthMeter == 5)
+        {
+            Console.WriteLine("Password: Very Strong\n" +
+            "Now that right there is an excellent password!");
+        }
+        else
+        {
+            Console.WriteLine("Password: Strong \n" +
+            "*clap* Now that right there is a good password!");
         }
 
     }
