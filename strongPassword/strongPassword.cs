@@ -96,15 +96,15 @@ public class Program
         //logic for Final strength verdict, print statement further down
 
         if (upperBool is true || lowerBool is true || digitBool is true ||
-        specSymbolBool is true) {
+        specSymbolBool is true || punctuationBool is true) {
            strengthMeter = 1;
         }
-        if ((upperBool is true && lowerBool is true) || digitBool is true ||
-        specSymbolBool is true) {
+        if ((upperBool is true && lowerBool is true && digitBool is true) ||
+        specSymbolBool is true || punctuationBool is true) {
            strengthMeter = 3;
         }
         if (upperBool is true && lowerBool is true && digitBool is true &&
-        specSymbolBool is true) {
+        specSymbolBool is true && punctuationBool is true) {
            strengthMeter = 5;
         }
 
