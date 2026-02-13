@@ -4,10 +4,11 @@ public class Program
 {
     static string userPassword;
 
-   static bool upperBool = false;
-   static bool lowerBool = false;
-   static bool digitBool = false;
-   static bool specSymbolBool = false;
+    static bool upperBool = false;
+    static bool lowerBool = false;
+    static bool digitBool = false;
+    static bool specSymbolBool = false;
+    static bool punctuationBool = false;
 	public static void Main()
 	{
 		Console.Clear();
@@ -29,55 +30,68 @@ public class Program
 
             //this needs updated so that each check only runs 
             // if it hasn't come across a true value yet
-            if (!upperbool) {
-                 upperBool = char.IsUpper(letters);
-                }
-            if (!lowerbool) {
-                lowerBool = char.IsLower(letters);
-                }
-            if (!digitbool) {
-                digitBool = char.IsDigit(letters);
-                }
-            if (!specSymbolbool) {
-                specSymbolBool = char.IsSymbol(letters);
-                }
+            if (!upperBool && char.IsUpper(letters))
+            {
+                upperBool = true;
+            }
+            if (!lowerBool && char.IsLower(letters))
+            {
+                lowerBool = true;
+            }
+            if (!digitBool && char.IsDigit(letters))
+            {
+                digitBool = true;
+            }
+            if (!specSymbolBool && char.IsSymbol(letters))
+            {
+                specSymbolBool = true;
+            }
+            if (!punctuationBool && char.IsPunctuation(letters))
+            {
+                punctuationBool = true;
+            }
         }//finished foreach loop
 
         //password strength verification prints
         Console.WriteLine("Your password has been scanned! Drumroll please! (push enter again and again)");
-        Console.ReadKey;
-        Console.ReadKey;
-        Console.ReadKey;
+        Console.ReadKey();
+        Console.ReadKey();
+        Console.ReadKey();
         
         //verifications for each critique
-        if(upperbool) {
-            Console.WriteLine("Your password contains at least 1 Capital letter congratulations");
+        if (upperBool)
+        {
+            Console.WriteLine("Your password contains at least 1 Capital letter congratulations!");
         }
         else
         {
             Console.WriteLine("Capital letters: 0");
         }
-        if(lowerbool) {
-            Console.WriteLine("Your password contains at least 1 lowercase letter congratulations");
+        if (lowerBool)
+        {
+            Console.WriteLine("Your password contains at least 1 lowercase letter congratulations!");
         }
         else
         {
             Console.WriteLine("lowercase letters: 0");
         }
-        if(digitbool) {
-            Console.WriteLine("Your password contains at least 1 number congratulations");
+        if (digitBool)
+        {
+            Console.WriteLine("Your password contains at least 1 number congratulations!");
         }
         else
         {
             Console.WriteLine("Numbers contained: 0");
         }
-        if(specSymbolbool) {
-            Console.WriteLine("Your password contains at least 1 special symbol congratulations");
+        if (specSymbolBool || punctuationBool)
+        {
+            Console.WriteLine("Your password contains at least 1 special symbol congratulations!");
         }
         else
         {
             Console.WriteLine("No special characters recognized");
         }
       
+        //final strength verdict
 	}
 }
